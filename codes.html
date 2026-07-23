@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code Lookup — FRA Accident/Incident Reporting</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚆</text></svg>">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <div>
+      <h1>Code Lookup — FRA Accident/Incident Reporting</h1>
+      <span class="sub">Appendices A–F of the FRA Guide (May 2011) · searchable</span>
+    </div>
+  </div>
+</header>
+
+<nav class="top">
+  <a href="index.html">Wizard</a>
+  <a href="codes.html">Code lookup</a>
+  <a href="reference.html">Quick reference</a>
+  <a href="source/FRAGuideforPreparingAccIncReportspubMay2011.pdf" target="_blank" rel="noopener">Full FRA Guide (PDF)</a>
+</nav>
+
+<main class="codes">
+  <p class="disclaimer">
+    Codes transcribed/parsed from the May 2011 FRA Guide appendices. Verify unusual cases against the
+    <a href="source/FRAGuideforPreparingAccIncReportspubMay2011.pdf" target="_blank" rel="noopener">full guide</a> —
+    several cause codes carry usage notes (e.g., H221/H222/H605 primary-vs-contributing rules) that a code list can't capture.
+  </p>
+
+  <section class="card builder">
+    <h2>Injury code builder <span class="builder-sub">(Form 6180.55a — nature + body part)</span></h2>
+    <div class="builder-row">
+      <label>Nature of injury
+        <select id="b-nature"></select>
+      </label>
+      <label>Body part
+        <select id="b-part"></select>
+      </label>
+      <div class="builder-out">Code: <output id="b-code">—</output></div>
+    </div>
+    <p class="note">Report the most severe injury. Multiple injuries of equal severity → body part "8".
+    Example: broken collarbone = fracture (70) + collar bone (6E) = <strong>706E</strong>.</p>
+  </section>
+
+  <div class="searchbar">
+    <input id="q" type="search" placeholder="Search all codes — try “derailment”, “H302”, “wrist”, “Amtrak”…" autocomplete="off">
+    <select id="set-filter">
+      <option value="">All code sets</option>
+    </select>
+  </div>
+  <p id="count" class="count"></p>
+
+  <div id="results"></div>
+</main>
+
+<script src="codes-manual.js"></script>
+<script src="codes-generated.js"></script>
+<script src="codes-app.js"></script>
+</body>
+</html>
