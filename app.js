@@ -135,6 +135,18 @@
 
       renderCites(node, card);
 
+      if (node.nextSteps && node.nextSteps.length) {
+        card.appendChild(el("h3", null, "Continue"));
+        const steps = el("div", "options");
+        node.nextSteps.forEach((s) => {
+          const b = el("button", "option nextstep");
+          b.appendChild(el("span", "option-label", s.label));
+          b.addEventListener("click", () => answer(nodeId, { label: s.label, next: s.next }));
+          steps.appendChild(b);
+        });
+        card.appendChild(steps);
+      }
+
       const bar = el("div", "result-bar");
       const printBtn = el("button", "btn primary", "🖨 Print this determination");
       printBtn.addEventListener("click", () => window.print());

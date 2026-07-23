@@ -139,7 +139,8 @@ const RULES = {
       cite: [{ ref: "§ 225.9" }, { ref: "Appendix M — Telephonic Notification Chart" }],
       notes: [
         "Separate rules also require phone reports for: locomotive-related serious injury or death (49 CFR 229.17, immediately) and accidents from signal failure (49 CFR 233.5, within 24 hours) — both to (800) 424-0201."
-      ]
+      ],
+      nextSteps: [{ label: "Continue → is it reportable, and which forms?", next: "m0" }]
     },
     tCallFreight: {
       type: "result",
@@ -149,7 +150,8 @@ const RULES = {
         "The freight railroad must call the National Response Center (NRC): (800) 424-0201.",
         "This phone call does NOT replace the written monthly report — return to the start and run the forms determination too."
       ],
-      cite: [{ ref: "Appendix M, p. 3 of chart" }, { ref: "§ 225.9" }]
+      cite: [{ ref: "Appendix M, p. 3 of chart" }, { ref: "§ 225.9" }],
+      nextSteps: [{ label: "Continue → is it reportable, and which forms?", next: "m0" }]
     },
     tNoCall: {
       type: "result",
@@ -162,7 +164,8 @@ const RULES = {
       cite: [{ ref: "Appendix M — Telephonic Notification Chart" }],
       notes: [
         "Check the two special phone rules anyway: locomotive-caused serious injury/death (49 CFR 229.17) and signal-failure accidents (49 CFR 233.5)."
-      ]
+      ],
+      nextSteps: [{ label: "Continue → is it reportable, and which forms?", next: "m0" }]
     },
 
     /* ===================== MAIN FORMS FLOW ===================== */
@@ -248,7 +251,8 @@ const RULES = {
         "If a human factor caused the equipment accident, also complete F 6180.81 and give each implicated employee an F 6180.78 notice.",
         "Fatality? Confirm the telephonic check — crossing fatalities within 24 hours require an immediate NRC call."
       ],
-      cite: [{ ref: "Ch. 10, pp. 141–143" }, { ref: "§ 1.2.3, p. 5–6" }]
+      cite: [{ ref: "Ch. 10, pp. 141–143" }, { ref: "§ 1.2.3, p. 5–6" }],
+      nextSteps: [{ label: "Run the telephonic check →", next: "t1" }]
     },
     gResultCasualty: {
       type: "result",
@@ -266,7 +270,8 @@ const RULES = {
         "Suicide/attempt (determined by coroner or public authority): still report the .57 and the casualty on the .55a with the suicide coding in Blocks 41/46/49/52.",
         "If later evidence shows the highway user was NOT reportably injured, file the correction under the late/amended reporting rules (§ 225.13)."
       ],
-      cite: [{ ref: "Ch. 10, pp. 141–143" }, { ref: "§ 6.13, p. 98" }]
+      cite: [{ ref: "Ch. 10, pp. 141–143" }, { ref: "§ 6.13, p. 98" }],
+      nextSteps: [{ label: "Run the telephonic check →", next: "t1" }]
     },
     gResultDamage: {
       type: "result",
@@ -358,7 +363,11 @@ const RULES = {
         "Joint operations: notify other involved railroads promptly and exchange damage figures.",
         "Run the telephonic check if you haven't — collisions/derailments have several immediate-call triggers."
       ],
-      cite: [{ ref: "Ch. 7, pp. 113–115" }, { ref: "§ 7.2.1–7.2.2, p. 114" }]
+      cite: [{ ref: "Ch. 7, pp. 113–115" }, { ref: "§ 7.2.1–7.2.2, p. 114" }],
+      nextSteps: [
+        { label: "Run the telephonic check →", next: "t1" },
+        { label: "Anyone hurt? Run the casualty branch →", next: "c1" }
+      ]
     },
     eResultHF: {
       type: "result",
@@ -375,7 +384,11 @@ const RULES = {
         "All items from a standard reportable equipment accident apply (monthly deadline, first-event classification, single accident number, alcohol/drug inquiry).",
         "When the .81 names a specific employee as causing/contributing, the .78 notice to that employee is mandatory (§ 225.21(g))."
       ],
-      cite: [{ ref: "§ 7.1.2, p. 113" }, { ref: "Ch. 8, p. 137" }, { ref: "Ch. 9, p. 139" }]
+      cite: [{ ref: "§ 7.1.2, p. 113" }, { ref: "Ch. 8, p. 137" }, { ref: "Ch. 9, p. 139" }],
+      nextSteps: [
+        { label: "Run the telephonic check →", next: "t1" },
+        { label: "Anyone hurt? Run the casualty branch →", next: "c1" }
+      ]
     },
     eResultAccountable: {
       type: "result",
@@ -389,7 +402,8 @@ const RULES = {
         "Watch the damage estimate: if repairs push the total over the threshold, the accident becomes reportable — file a late report per § 225.13.",
         "If anyone was injured, run the casualty branch separately — casualty reportability doesn't depend on the damage threshold."
       ],
-      cite: [{ ref: "§ 5.1, p. 39" }, { ref: "§ 225.25(d)–(g)" }]
+      cite: [{ ref: "§ 5.1, p. 39" }, { ref: "§ 225.25(d)–(g)" }],
+      nextSteps: [{ label: "Anyone hurt? Run the casualty branch →", next: "c1" }]
     },
     eResultNone: {
       type: "result",
@@ -400,7 +414,8 @@ const RULES = {
         "If anyone was killed, injured, or made ill, run the casualty branch — casualty reporting is independent of equipment damage.",
         "Document your damage assessment internally in case the estimate is later questioned."
       ],
-      cite: [{ ref: "§ 5.1, p. 39" }]
+      cite: [{ ref: "§ 5.1, p. 39" }],
+      nextSteps: [{ label: "Anyone hurt? Run the casualty branch →", next: "c1" }]
     },
 
     /* ------------------ CASUALTY (Ch. 6) ------------------ */
@@ -458,7 +473,8 @@ const RULES = {
         "If the case is a fatality: run the telephonic check — employee fatalities require an immediate NRC call.",
         "If the casualty resulted from a rail equipment accident or crossing impact, the .55a is IN ADDITION to the .54/.57 for the event — use the same accident/incident number."
       ],
-      cite: [{ ref: "Ch. 4, p. 35" }, { ref: "Ch. 6, p. 45+" }, { ref: "§ 1.2.3, p. 5" }]
+      cite: [{ ref: "Ch. 4, p. 35" }, { ref: "Ch. 6, p. 45+" }, { ref: "§ 1.2.3, p. 5" }],
+      nextSteps: [{ label: "Run the telephonic check →", next: "t1" }]
     },
     cResultFirstAid: {
       type: "result",
@@ -529,7 +545,8 @@ const RULES = {
         "SUICIDE (determined by coroner or public authority): report with the suicide coding; suicide data is shielded from public posting on FRA's site.",
         "Include the .55a in the monthly submission (30 days after month end)."
       ],
-      cite: [{ ref: "§ 6.13, pp. 98–99" }, { ref: "§ 6.3 (suicide data), p. 48" }]
+      cite: [{ ref: "§ 6.13, pp. 98–99" }, { ref: "§ 6.3 (suicide data), p. 48" }],
+      nextSteps: [{ label: "Run the telephonic check →", next: "t1" }]
     },
     nResultInjury: {
       type: "result",
@@ -542,7 +559,11 @@ const RULES = {
         "Include in the monthly submission (30 days after month end).",
         "If the injury resulted from a rail equipment accident or crossing impact, also verify those branches — the .55a accompanies any .54/.57 for the same event."
       ],
-      cite: [{ ref: "§ 6.13, p. 98" }]
+      cite: [{ ref: "§ 6.13, p. 98" }],
+      nextSteps: [
+        { label: "Run the telephonic check →", next: "t1" },
+        { label: "Equipment damage too? Run the equipment branch →", next: "e1" }
+      ]
     },
     nResultNo: {
       type: "result",

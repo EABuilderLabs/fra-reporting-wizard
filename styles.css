@@ -84,6 +84,9 @@ main { max-width: 860px; margin: 0 auto; padding: 1rem 1.25rem 4rem; }
   transition: border-color .12s, background .12s;
 }
 .option:hover { border-color: var(--accent); background: #eaf1f8; }
+.option.nextstep { border-color: var(--accent); background: #eaf1f8; }
+.option.nextstep:hover { background: #dcE9f6; }
+@media print { .options { display: none !important; } }
 .option-label { display: block; font-weight: 600; }
 .option-hint { display: block; font-size: .82rem; color: var(--muted); margin-top: .15rem; }
 
