@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FRA Accident/Incident Reporting Wizard</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚆</text></svg>">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <div>
+      <h1>FRA Accident/Incident Reporting Wizard</h1>
+      <span class="sub">49 CFR Part 225 · FRA Guide for Preparing Accident/Incident Reports (May 2011)</span>
+    </div>
+    <label class="threshold-box">
+      Damage threshold $
+      <input id="threshold" type="number" min="1" step="100" title="Rail equipment accident monetary reporting threshold — updated by FRA every calendar year">
+      <a href="https://railroads.dot.gov/railroad-safety/accident-data-reporting-and-investigations-0" target="_blank" rel="noopener">verify</a>
+    </label>
+  </div>
+</header>
+
+<nav class="top">
+  <a href="index.html">Wizard</a>
+  <a href="reference.html">Quick reference</a>
+  <a href="source/FRAGuideforPreparingAccIncReportspubMay2011.pdf" target="_blank" rel="noopener">Full FRA Guide (PDF)</a>
+</nav>
+
+<main>
+  <p class="disclaimer">
+    Decision aid only — not legal advice and not a substitute for
+    <a href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-II/part-225" target="_blank" rel="noopener">49 CFR Part 225</a>
+    or the FRA Guide. The monetary damage threshold changes every calendar year; set the current value in the header.
+    When in doubt, contact FRA's Office of Railroad Safety.
+  </p>
+
+  <ol id="trail" hidden></ol>
+  <div id="stage"></div>
+</main>
+
+<script src="rules.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
